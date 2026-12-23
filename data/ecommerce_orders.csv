@@ -1,0 +1,7 @@
+order_id,order_date,customer_id,product,category,quantity,unit_price,status
+O-1001,2026-10-01,C-001,Trail Bottle,Accessories,2,19.99,shipped
+O-1002,2026-10-01,C-002,Running Jacket,Apparel,1,89.50,delivered
+O-1003,2026-10-02,C-003,Energy Gel Pack,Nutrition,3,12.00,delivered
+O-1004,2026-10-03,C-001,Running Jacket,Apparel,1,89.50,shipped
+O-1005,2026-10-03,C-004,Trail Bottle,Accessories,1,19.99,cancelled
+O-1006,2026-10-04,C-005,Energy Gel Pack,Nutrition,2,12.00,shipped
