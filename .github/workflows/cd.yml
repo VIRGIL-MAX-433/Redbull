@@ -4,7 +4,7 @@ on:
   workflow_run:
     workflows: ["E-commerce CI"]
     types: [completed]
-    branches: [main]
+    branches: [develop]
 
 permissions:
   actions: read
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   deploy:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'develop'
     runs-on: ubuntu-latest
     env:
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
@@ -45,4 +45,4 @@ jobs:
 
       - name: Deploy bundle to Databricks
         working-directory: bundle
-        run: databricks bundle deploy --target prod --var "workspace_host=$DATABRICKS_HOST"
+        run: databricks bundle deploy --target prod

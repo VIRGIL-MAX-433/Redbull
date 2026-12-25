@@ -10,7 +10,7 @@ This sample connects the same e-commerce orders CSV across the data, handbook, P
 - `notebooks/ecommerce_revenue.py`: Databricks notebook source using Spark and the same CSV.
 - `tests/test_ecommerce_pipeline.py`: tests expected totals against the shared CSV.
 - `.github/workflows/ci.yml`: runs tests and syntax checks, validates the Databricks Asset Bundle, and publishes it as a workflow artifact.
-- `.github/workflows/cd.yml`: downloads the bundle from a successful CI run on `main` and deploys it to Databricks.
+- `.github/workflows/cd.yml`: downloads the bundle from a successful CI run on `develop` and deploys it to Databricks.
 - `databricks.yml`: defines the Databricks Asset Bundle and production workspace destination.
 
 ## Run locally
@@ -28,7 +28,7 @@ Import or open `notebooks/ecommerce_revenue.py` in a Databricks Git folder and r
 
 ## Deploy to Databricks
 
-CI packages `databricks.yml`, `notebooks/`, and `data/` into the `databricks-bundle` artifact after tests and bundle validation pass. CD downloads that artifact from the successful CI run and deploys it; pull requests never deploy. CD runs only after successful CI for `main`.
+CI packages `databricks.yml`, `notebooks/`, and `data/` into the `databricks-bundle` artifact after tests and bundle validation pass. CD downloads that artifact from the successful CI run and deploys it; pull requests never deploy. CD runs only after successful CI for `develop`.
 
 Configure these repository secrets in GitHub before deploying:
 

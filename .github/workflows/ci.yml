@@ -2,7 +2,7 @@ name: E-commerce CI
 
 on:
   push:
-    branches: [main]
+    branches: [develop]
   pull_request:
   workflow_dispatch:
 
@@ -31,7 +31,9 @@ jobs:
         uses: databricks/setup-cli@main
 
       - name: Validate Databricks bundle
-        run: databricks bundle validate --target prod --var "workspace_host=https://example.databricks.com"
+        env:
+          DATABRICKS_HOST: https://example.databricks.com
+        run: databricks bundle validate --target prod
 
       - name: Package Databricks bundle
         run: zip -r databricks-bundle.zip databricks.yml notebooks data
