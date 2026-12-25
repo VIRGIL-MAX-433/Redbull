@@ -1,0 +1,48 @@
+name: E-commerce CD
+
+on:
+  workflow_run:
+    workflows: ["E-commerce CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+    steps:
+      - name: Check Databricks configuration
+        run: |
+          if [[ -z "$DATABRICKS_HOST" ]]; then
+            echo "Configure the DATABRICKS_HOST GitHub Actions secret." >&2
+            exit 1
+          fi
+          if [[ -z "$DATABRICKS_TOKEN" ]]; then
+            echo "Configure the DATABRICKS_TOKEN GitHub Actions secret." >&2
+            exit 1
+          fi
+
+      - name: Download bundle from CI run
+        uses: actions/download-artifact@v4
+        with:
+          name: databricks-bundle
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: downloaded
+
+      - name: Extract Databricks bundle
+        run: unzip downloaded/databricks-bundle.zip -d bundle
+
+      - name: Set up Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Deploy bundle to Databricks
+        working-directory: bundle
+        run: databricks bundle deploy --target prod --var "workspace_host=$DATABRICKS_HOST"

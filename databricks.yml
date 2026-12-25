@@ -1,0 +1,21 @@
+bundle:
+  name: ecommerce-revenue
+
+variables:
+  workspace_host:
+    description: Databricks workspace URL for the deployment target
+
+workspace:
+  host: ${var.workspace_host}
+  root_path: /Shared/.bundle/${bundle.name}/${bundle.target}
+  file_path: /Shared/ecommerce-revenue
+
+sync:
+  include:
+    - notebooks/**
+    - data/**
+
+targets:
+  prod:
+    mode: production
+    default: true

@@ -1,4 +1,4 @@
-name: E-commerce sample CI
+name: E-commerce CI
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  test-and-package:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -26,3 +26,20 @@ jobs:
 
       - name: Check Python and notebook syntax
         run: python -m py_compile src/ecommerce_pipeline.py notebooks/ecommerce_revenue.py
+
+      - name: Set up Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Validate Databricks bundle
+        run: databricks bundle validate --target prod --var "workspace_host=https://example.databricks.com"
+
+      - name: Package Databricks bundle
+        run: zip -r databricks-bundle.zip databricks.yml notebooks data
+
+      - name: Upload Databricks bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: databricks-bundle
+          path: databricks-bundle.zip
+          if-no-files-found: error
+          retention-days: 7
